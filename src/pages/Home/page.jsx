@@ -1,6 +1,7 @@
 import { useState } from "react";
 import SectionTitle from "../../components/common/SectionTitle";
 import { useNavigate } from "react-router";
+import Summaries from "../../features/Summaries/Summaries";
 
 const Home = () => {
   const [isRedirecting, setIsRedirecting] = useState(false);
@@ -9,11 +10,15 @@ const Home = () => {
   const toggle = () => {
     setIsRedirecting(!isRedirecting);
   };
+
   const CTAButton = () => {
     const clickHandler = () => {
       toggle();
-      navigate("/products");
+      setTimeout(() => {
+        navigate("/products");
+      }, 2000);
     };
+
     return (
       <button
         onClick={clickHandler}
@@ -27,7 +32,7 @@ const Home = () => {
   return (
     <>
       <SectionTitle title="داشبورد" Buttons={<CTAButton />} />
-      {/* <Summaries /> */}
+      <Summaries />
 
       <div className="">
         {/* <DetailsCharts />
