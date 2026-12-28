@@ -7,6 +7,7 @@ import {
   YAxis,
 } from "recharts";
 import { generateChartData } from "../../utils/home";
+import CustomTooltip from "./components/CustomTooltip";
 
 function DetailsCharts() {
   const data = generateChartData({
@@ -24,7 +25,7 @@ function DetailsCharts() {
             <Bar dataKey="value" fill="#8884d8" />
             <XAxis dataKey="name" />
             <YAxis />
-            <Tooltip />
+            <Tooltip content={CustomTooltip} />
           </BarChart>
         </ResponsiveContainer>
       </div>
