@@ -45,7 +45,14 @@ const LastProductTable = () => {
 
   return (
     <div>
-      <Table header={{ title: "لیست محصولات", Buttons: Buttons }}>
+      <Table
+        header={{ title: "لیست محصولات", Buttons: Buttons }}
+        pagination={{
+          items: products,
+          setItems: setLastProducts,
+          itemsPerPage: 4,
+        }}
+      >
         <TableHead>
           {productsTableHeadRow.map((row) => (
             <TableHeadCell key={row}>{row}</TableHeadCell>
@@ -61,7 +68,7 @@ const LastProductTable = () => {
                 <p
                   className={clsx(
                     product.isPublished ? "success-badge" : "danger-badge",
-                    "badge",
+                    "badge"
                   )}
                 >
                   {product.isPublished ? "عمومی" : "خصوصی"}
