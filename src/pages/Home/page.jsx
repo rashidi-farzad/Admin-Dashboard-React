@@ -38,8 +38,9 @@ const Home = () => {
 
       <div className="mt-20 pb-10 space-y-10">
         <DetailsCharts />
+
         <LastProductTable />
-        {/* <QuickOverview /> */}
+        {/*<QuickOverview /> */}
       </div>
     </>
   );

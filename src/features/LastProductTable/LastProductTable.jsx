@@ -8,8 +8,14 @@ import { MdOpenInNew } from "react-icons/md";
 import { products, productsTableHeadRow } from "../../data/products";
 import TableCell from "../../components/common/Table/elements/TableCell";
 import clsx from "clsx";
+import RemoveProductIcon from "./components/RemoveProductIcon";
+import ChangeVisibilityIcon from "./components/ChangeVisibilityIcon";
+import EditProducttIcon from "./components/EditProducttIcon";
+import { useState } from "react";
 
 const LastProductTable = () => {
+  const [lastProducts, setLastProducts] = useState([...products]);
+
   const Buttons = () => {
     return (
       <Link
@@ -22,6 +28,21 @@ const LastProductTable = () => {
     );
   };
 
+  const removeProduct = (id) => {
+    const newProducts = lastProducts.filter((product) => product.id !== id);
+    setLastProducts(newProducts);
+  };
+
+  const changeProductVisibility = (id) => {
+    const newProducts = lastProducts.map((product) => {
+      return product.id === id
+        ? { ...product, isPublished: !product.isPublished }
+        : { ...product };
+    });
+
+    setLastProducts(newProducts);
+  };
+
   return (
     <div>
       <Table header={{ title: "لیست محصولات", Buttons: Buttons }}>
@@ -32,7 +53,7 @@ const LastProductTable = () => {
         </TableHead>
 
         <TableBody>
-          {products.map((product) => (
+          {lastProducts.map((product) => (
             <TableRow key={product.id}>
               <TableCell>{product.id.slice(0, 10)}...</TableCell>
               <TableCell>{product.title}</TableCell>
@@ -40,7 +61,7 @@ const LastProductTable = () => {
                 <p
                   className={clsx(
                     product.isPublished ? "success-badge" : "danger-badge",
-                    "badge"
+                    "badge",
                   )}
                 >
                   {product.isPublished ? "عمومی" : "خصوصی"}
@@ -49,7 +70,19 @@ const LastProductTable = () => {
               <TableCell>
                 <span>{product.price.toLocaleString("fa-IR")}</span> تومان
               </TableCell>
-              <TableCell>عملیات</TableCell>
+              <TableCell>
+                <div className="flex items-center gap-2">
+                  <RemoveProductIcon
+                    product={product}
+                    handler={removeProduct}
+                  />
+                  <ChangeVisibilityIcon
+                    product={product}
+                    handler={changeProductVisibility}
+                  />
+                  <EditProducttIcon product={product} />
+                </div>
+              </TableCell>
             </TableRow>
           ))}
         </TableBody>

@@ -1,5 +1,5 @@
 import Menus from "./components/Menus";
-import menus from "../../data/menus.js";
+import menus from "../../data/menus";
 import SidebarHeader from "./components/SidebarHeader";
 
 const Sidebar = () => {

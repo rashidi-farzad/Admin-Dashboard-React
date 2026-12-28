@@ -23,7 +23,7 @@ const generateSummaries = ({
     },
     {
       id: 3,
-      title: "تعداد تیکت ها",
+      title: "تعداد تیکت‌ها",
       value: ticketsLength,
       Icon: HiDocumentText,
     },
@@ -56,9 +56,10 @@ const generateChartData = ({
       value: adminsLength,
     },
     {
-      name: "تعداد تیکت ها",
+      name: "تعداد تیکت‌ها",
       value: ticketsLength,
     },
   ];
 };
+
 export { generateSummaries, generateChartData };

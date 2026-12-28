@@ -1,14 +1,15 @@
-import Divider from "./components/Divider";
-import Notifications from "./components/Notifications";
-import Profile from "./components/Profile";
 import SearchInput from "./components/SearchInput";
+import Notifications from "./components/Notifications";
+import Divider from "./components/Divider";
+import Profile from "./components/Profile";
 
-function Topbar() {
+const Topbar = () => {
   return (
     <div className="w-full h-20 relative z-10 border-b primary-border-color flex items-center justify-between *:flex *:items-center *:gap-3">
       <div>
         <SearchInput />
       </div>
+
       <div>
         <Notifications />
         <Divider />
@@ -16,6 +17,6 @@ function Topbar() {
       </div>
     </div>
   );
-}
+};
 
 export default Topbar;

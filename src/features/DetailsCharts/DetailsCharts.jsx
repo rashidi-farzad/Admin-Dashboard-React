@@ -9,16 +9,18 @@ import {
 import { generateChartData } from "../../utils/home";
 import CustomTooltip from "./components/CustomTooltip";
 
-function DetailsCharts() {
+const DetailsCharts = () => {
   const data = generateChartData({
     productsLength: 90,
-    usersLength: 125,
-    ticketsLength: 188,
-    adminsLength: 8,
+    usersLength: 200,
+    adminsLength: 30,
+    ticketsLength: 195,
   });
+
   return (
     <div className="p-5 space-y-10 bg-white border rounded-xl primary-border-color">
       <p className="text-lg">آمار کلی داشبورد</p>
+
       <div className="w-full h-[400px]">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} width={150} height={40}>
@@ -31,6 +33,6 @@ function DetailsCharts() {
       </div>
     </div>
   );
-}
+};
 
 export default DetailsCharts;
