@@ -26,7 +26,7 @@ const Products = () => {
   };
 
   const createNewProduct = () => {
-    console.log("[Create New Product]");
+    products.push(newProduct);
   };
 
   const Buttons = (
@@ -45,7 +45,7 @@ const Products = () => {
         }
         onSubmit={createNewProduct}
       >
-        <AddProductFields />
+        <AddProductFields newProduct={newProduct} onChange={setNewProduct} />
       </Modal>
     </>
   );
