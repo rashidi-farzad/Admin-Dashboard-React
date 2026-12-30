@@ -15,8 +15,9 @@ const Pagination = ({ items, setItems, itemsPerPage }) => {
 
   const changePageHandler = (pageNumber) => setCurrentPage(pageNumber);
 
-  const renderPageNumbers = () => {
+  const renderPageNumber = () => {
     const pageNumbers = [];
+
     for (let i = 1; i <= pagesCount; i++) {
       pageNumbers.push(
         <button
@@ -28,7 +29,7 @@ const Pagination = ({ items, setItems, itemsPerPage }) => {
           })}
         >
           {i}
-        </button>,
+        </button>
       );
     }
 
@@ -46,7 +47,9 @@ const Pagination = ({ items, setItems, itemsPerPage }) => {
       >
         قبلی
       </button>
-      {renderPageNumbers()}
+
+      {renderPageNumber()}
+
       <button
         disabled={currentPage === pagesCount}
         onClick={() => changePageHandler(currentPage + 1)}
