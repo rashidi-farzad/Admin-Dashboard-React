@@ -10,10 +10,8 @@ const AddProductFields = ({ newProduct, onChange }) => {
   const handleChange = (key, value) => {
     const product = {
       ...newProduct,
-      [key]: value,
+      [key]: key === "price" ? Number(value) : value,
     };
-
-    console.log(product);
 
     onChange(product);
   };
@@ -29,6 +27,7 @@ const AddProductFields = ({ newProduct, onChange }) => {
           {field.type === "textarea" ? (
             <textarea
               className="block mt-2 text-sm min-h-[140px] px-3 rounded-md bg-gradient-to-t from-zinc-100/70 shadow placeholder:text-sm border outline-none primary-border-color w-full"
+              value={newProduct[field.key]}
               onChange={(event) => handleChange(field.key, event.target.value)}
             />
           ) : field.type === "select" ? (
@@ -43,6 +42,7 @@ const AddProductFields = ({ newProduct, onChange }) => {
             <input
               type={field.type}
               className="block mt-2 px-3 rounded-md bg-gradient-to-t from-zinc-100/70 shadow placeholder:text-sm h-10 border outline-none primary-border-color w-full"
+              value={newProduct[field.key]}
               onChange={(event) => handleChange(field.key, event.target.value)}
             />
           )}

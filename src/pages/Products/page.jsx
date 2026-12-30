@@ -9,7 +9,8 @@ import AddProductFields from "../../features/ProductsTable/components/AddProduct
 
 const Products = () => {
   const [layoutType, setLayoutType] = useState("TABLE"); // or GRID
-  const [paginatedProducts, setPaginatedProducts] = useState([...products]);
+  const [allProducts, setAllProducts] = useState([...products]);
+  const [paginatedProducts, setPaginatedProducts] = useState([]);
   const [newProduct, setNewProduct] = useState({
     id: crypto.randomUUID(),
     title: "",
@@ -26,7 +27,17 @@ const Products = () => {
   };
 
   const createNewProduct = () => {
-    products.push(newProduct);
+    setAllProducts([...allProducts, newProduct])
+
+    setNewProduct({
+      id: crypto.randomUUID(),
+      title: "",
+      description: "",
+      price: "",
+      img: "/images/product-img.png",
+      isPublished: false,
+      entity: "",
+    });
   };
 
   const Buttons = (
@@ -57,7 +68,7 @@ const Products = () => {
       <section className="mt-10 w-full! min-w-full!">
         {layoutType === "TABLE" ? (
           <ProductTableView
-            products={products}
+            products={allProducts}
             paginatedProducts={paginatedProducts}
             setProducts={setPaginatedProducts}
           />
