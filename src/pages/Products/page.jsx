@@ -6,14 +6,10 @@ import ProductTableView from "./../../features/ProductsView/ProductsTableView";
 import ProductsGridView from "./../../features/ProductsView/ProductsGridView";
 import Modal from "./../../components/common/Modal";
 import AddProductFields from "../../features/ProductsTable/components/AddProductFields";
-
-const getDefaultLayout = () => {
-  const defaultLayout = localStorage.getItem("layout");
-  return defaultLayout ? defaultLayout : "TABLE";
-};
+import useLocalStorage from "../../hooks/useLocalStorage";
 
 const Products = () => {
-  const [layoutType, setLayoutType] = useState(getDefaultLayout()); // or GRID
+  const [layoutType, setLayoutType] = useLocalStorage("layout", "TABLE");
   const [allProducts, setAllProducts] = useState([...products]);
   const [paginatedProducts, setPaginatedProducts] = useState([]);
   const [newProduct, setNewProduct] = useState({
@@ -29,11 +25,6 @@ const Products = () => {
   const toggleLayout = () => {
     const layout = layoutType === "TABLE" ? "GRID" : "TABLE";
     setLayoutType(layout);
-    setInLocalStorage("layout", layout);
-  };
-
-  const setInLocalStorage = (key, value) => {
-    localStorage.setItem(key, value);
   };
 
   const createNewProduct = () => {
